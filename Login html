@@ -13,7 +13,7 @@ body{font-family:Poppins,sans-serif;background:#dff4ff;color:#102e59;min-height:
 .page{max-width:1500px;min-height:calc(100vh - 40px);margin:auto;display:grid;grid-template-columns:1.05fr .95fr;border-radius:25px;overflow:hidden;box-shadow:0 12px 40px #123b6330}
 .left{
  min-height:750px;
- background-image:url("josc-login-art.png");
+ background-image:url("file_0000000025d88211a710918c7b82174d.png");
  background-size:200% 100%;
  background-position:left center;
  background-repeat:no-repeat;
