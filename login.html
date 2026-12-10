@@ -4,239 +4,348 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login | Jafri Online Service Centre</title>
+<title>Login - Jafri Online Service Centre</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  padding: 18px;
-  font-family: Georgia, serif;
-  background: linear-gradient(135deg, #d9f3ff, #f4fff0);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #c8edff, #f4fbff, #d8f4e7);
   color: #102a43;
+  padding: 25px;
 }
 
 .page {
-  max-width: 650px;
+  max-width: 1450px;
+  min-height: 90vh;
   margin: auto;
-  background: white;
-  border-radius: 25px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
   overflow: hidden;
-  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+  border-radius: 28px;
+  background: rgba(255,255,255,0.35);
+  box-shadow: 0 15px 45px rgba(16,42,67,0.15);
 }
 
-.flowers {
-  width: 90%;
-  height: 135px;
-  object-fit: cover;
-  display: block;
-  margin: 18px auto;
-  border-radius: 25px;
-}
+/* LEFT SIDE */
 
-.intro {
+.welcome-side {
+  padding: 55px 45px;
   text-align: center;
-  padding: 15px 25px 30px;
-  background: linear-gradient(#e0f6ff, #f2fff1);
-}
-
-.profile {
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center top;
-  border: 9px solid white;
-  outline: 7px solid #1769aa;
-  box-shadow: 0 8px 20px #9bbbd0;
-  margin: 25px auto;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 10% 10%, #ffffff 0, transparent 25%),
+    linear-gradient(145deg, #8edaff, #e9faff 55%, #d6f4df);
+  position: relative;
 }
 
 .logo {
-  display: inline-block;
-  background: #102a43;
+  width: 170px;
+  height: 105px;
+  margin: 0 auto 25px;
+  border-radius: 25px;
+  background: #073b78;
   color: white;
-  font-size: 42px;
-  font-weight: bold;
-  letter-spacing: 7px;
-  padding: 12px 35px;
-  border-radius: 0 0 25px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 3px;
+  box-shadow: 0 8px 18px #174b7b55;
 }
 
-.brand {
-  display: table;
-  margin: 10px auto 25px;
-  padding: 10px 25px;
-  background: #1769aa;
-  color: white;
-  border-radius: 30px;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-h1 {
-  font-size: 37px;
-  line-height: 1.2;
-  margin: 20px 0;
+.welcome-side h1 {
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.15;
+  color: #082e62;
+  margin-bottom: 15px;
+  font-weight: 800;
 }
 
 .tagline {
+  font-size: 19px;
+  font-weight: 600;
+  font-style: italic;
+  margin-bottom: 25px;
+}
+
+.welcome-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(42px, 5vw, 65px);
+  color: #073b78;
+  margin-bottom: 15px;
+}
+
+.welcome-text {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 550px;
+  margin: 0 auto 25px;
+}
+
+.service-list {
+  list-style: none;
+  text-align: left;
+  max-width: 430px;
+  margin: 0 auto 30px;
+}
+
+.service-list li {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.service-list li::before {
+  content: "✔";
+  color: #159b50;
   font-size: 23px;
   font-weight: bold;
-  font-style: italic;
+  margin-right: 15px;
 }
 
-.welcome {
-  font-size: 42px;
-  font-style: italic;
-  color: #1769aa;
-  margin: 35px 0 15px;
-}
-
-.description {
-  font-size: 21px;
-  line-height: 1.6;
-  color: #334e68;
-}
-
-.features {
-  text-align: left;
-  max-width: 470px;
-  margin: 30px auto;
-  font-size: 21px;
-  font-weight: bold;
-  line-height: 2.4;
-}
-
-.features div::before {
-  content: "✔";
-  color: #20a45a;
-  margin-right: 18px;
-  font-size: 25px;
-}
-
-.building {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 20px;
-  margin-top: 15px;
-}
-
-.digital {
-  margin-top: 25px;
-  padding: 22px 10px;
-  border-radius: 50px;
-  background: #102a43;
+.digital-banner {
+  display: inline-block;
+  background: #082e62;
   color: white;
-  font-size: 25px;
-  font-weight: bold;
-  font-style: italic;
-}
-
-.login-area {
-  padding: 35px 25px;
-  text-align: center;
-  background: linear-gradient(#ffffff, #effaff);
-}
-
-.login-area h2 {
-  font-size: 32px;
-  margin: 10px 0 20px;
-}
-
-.subheading {
-  font-size: 21px;
-  color: #627d98;
-  margin-bottom: 35px;
-}
-
-input {
-  width: 100%;
-  padding: 20px;
-  margin: 12px 0;
-  border: 2px solid #c5d2dc;
   border-radius: 50px;
-  font-size: 18px;
-  outline: none;
+  padding: 15px 25px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 27px;
 }
 
-input:focus {
-  border-color: #1769aa;
+/* RIGHT SIDE */
+
+.login-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px;
+  background: linear-gradient(145deg, #ffffff, #f0f7ff);
 }
 
-button {
+.login-card {
   width: 100%;
-  padding: 19px;
-  margin-top: 15px;
+  max-width: 540px;
+  padding: 35px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.93);
+  box-shadow: 0 12px 35px rgba(16,42,67,0.12);
+  border: 1px solid #e0eaf4;
+}
+
+.flower {
+  text-align: center;
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.login-card h2 {
+  text-align: center;
+  font-size: clamp(25px, 3vw, 34px);
+  color: #082e62;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #60758b;
+  margin-bottom: 28px;
+  font-size: 16px;
+}
+
+.input-box {
+  position: relative;
+  margin-bottom: 17px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 19px 55px 19px 62px;
+  border: 1.5px solid #c5cfdb;
+  border-radius: 50px;
+  font-size: 16px;
+  outline: none;
+  background: #fbfcff;
+  color: #102a43;
+  font-family: inherit;
+}
+
+.input-box input:focus {
+  border-color: #087de0;
+  box-shadow: 0 0 0 3px #087de022;
+}
+
+.input-icon {
+  position: absolute;
+  left: 23px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 23px;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.login-button {
+  width: 100%;
+  padding: 18px;
   border: none;
   border-radius: 50px;
-  background: linear-gradient(100deg, #0789ee, #0750a5);
   color: white;
-  font-size: 23px;
-  font-weight: bold;
+  background: linear-gradient(90deg, #078cf4, #0750a0);
+  font-size: 22px;
+  font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 7px 15px #c5dff2;
+  margin: 5px 0 20px;
+  font-family: inherit;
+  box-shadow: 0 7px 18px #087de044;
 }
 
-.google {
+.login-button:hover {
+  opacity: 0.92;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.remember input {
+  width: 18px;
+  height: 18px;
+  accent-color: #087de0;
+}
+
+a {
+  color: #0869c5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.or {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: #52677c;
+  margin: 20px 0;
+}
+
+.or::before,
+.or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #aab8c7;
+}
+
+.google-button {
+  width: 100%;
+  padding: 15px;
+  border: 1.5px solid #183b61;
+  border-radius: 50px;
   background: white;
-  color: #333;
-  border: 2px solid #d4dce4;
-  box-shadow: none;
+  color: #102a43;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
 }
 
-.google span {
+.google-button:hover {
+  background: #f0f7ff;
+}
+
+.google-icon {
   color: #4285f4;
-  font-size: 25px;
+  font-size: 22px;
+  font-weight: 800;
   margin-right: 10px;
 }
 
-.forgot {
-  display: block;
-  margin: 22px 0;
-  color: #1769aa;
-  text-decoration: none;
-  font-size: 17px;
-}
-
-.links {
+.create-account {
+  text-align: center;
   margin-top: 25px;
-  line-height: 2.2;
-}
-
-.links a {
-  color: #1769aa;
-  text-decoration: none;
-  font-weight: bold;
+  font-size: 15px;
 }
 
 #message {
-  overflow-wrap: anywhere;
-  font-size: 16px;
-  margin-top: 18px;
-  color: #1769aa;
-}
-
-.footer {
-  background: #102a43;
-  color: white;
   text-align: center;
-  padding: 22px;
-  font-size: 16px;
+  margin: 12px 0;
+  font-size: 14px;
+  color: #c62828;
+  overflow-wrap: anywhere;
 }
 
-@media(max-width: 480px) {
-  body { padding: 8px; }
-  h1 { font-size: 31px; }
-  .welcome { font-size: 35px; }
-  .profile { width: 190px; height: 190px; }
-  .login-area h2 { font-size: 28px; }
-  .description { font-size: 19px; }
+/* MOBILE */
+
+@media (max-width: 850px) {
+  body {
+    padding: 12px;
+  }
+
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-side {
+    padding: 40px 22px;
+  }
+
+  .login-side {
+    padding: 25px 15px;
+  }
+
+  .login-card {
+    padding: 25px 18px;
+  }
+
+  .welcome-side h1 {
+    font-size: 34px;
+  }
+
+  .welcome-text {
+    font-size: 15px;
+  }
+
+  .service-list li {
+    font-size: 16px;
+  }
 }
 </style>
 </head>
@@ -245,92 +354,105 @@ button {
 
 <div class="page">
 
-  <section class="intro">
-
-    <img class="flowers"
-      src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1000"
-      alt="Beautiful flowers">
-
-    <img class="profile"
-      src="jafri-profile.png"
-      alt="JOSC Owner">
+  <section class="welcome-side">
 
     <div class="logo">JOSC</div>
-
-    <div class="brand">Jafri Online Service Centre</div>
 
     <h1>Jafri Online<br>Service Centre</h1>
 
     <p class="tagline">Your Local Digital Help Desk</p>
 
-    <div class="welcome">Welcome to JOSC</div>
+    <div class="welcome-title">Welcome to JOSC</div>
 
-    <p class="description">
+    <p class="welcome-text">
       We are here to help you with all kinds of online
-      services, government forms and digital solutions
-      — quickly, easily and reliably.
+      services, government forms, and digital solutions —
+      quickly, easily and reliably.
     </p>
 
-    <div class="features">
-      <div>Government Services</div>
-      <div>Online Form Filling</div>
-      <div>Document Assistance</div>
-      <div>Digital Support & More...</div>
-    </div>
+    <ul class="service-list">
+      <li>Government Services</li>
+      <li>Online Form Filling</li>
+      <li>Document Assistance</li>
+      <li>Digital Support &amp; More...</li>
+    </ul>
 
-    <img class="building"
-      src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000"
-      alt="Modern buildings">
-
-    <div class="digital">
+    <div class="digital-banner">
       Together for a Digital India 🇮🇳
     </div>
 
   </section>
 
-  <section class="login-area">
+  <section class="login-side">
 
-    <img class="flowers"
-      src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1000"
-      alt="Flowers">
+    <div class="login-card">
 
-    <h2>Login to Your Account</h2>
+      <div class="flower">🌸</div>
 
-    <p class="subheading">
-      Access your services with ease
-    </p>
+      <h2>Login to Your Account</h2>
 
-    <input type="email" id="email"
-      placeholder="✉ Enter your email address">
+      <p class="subtitle">Access your services with ease</p>
 
-    <input type="password" id="password"
-      placeholder="🔒 Enter your password">
+      <form id="loginForm">
 
-    <button id="emailLogin">➜ Login</button>
+        <div class="input-box">
+          <span class="input-icon">✉</span>
+          <input
+            type="email"
+            id="email"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required>
+        </div>
 
-    <button class="google" id="googleLogin">
-      <span>G</span> Continue with Google
-    </button>
+        <div class="input-box">
+          <span class="input-icon">🔒</span>
+          <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required>
 
-    <a class="forgot" href="#" id="forgotPassword">
-      Forgot Password?
-    </a>
+          <button
+            type="button"
+            class="toggle-password"
+            id="togglePassword"
+            aria-label="Show password">👁</button>
+        </div>
 
-    <p id="message"></p>
+        <button type="submit" class="login-button">
+          ➜ Login
+        </button>
 
-    <div class="links">
-      Don't have an account?
-      <a href="register.html">Register Now</a>
-      <br>
-      <a href="index.html">Back to Welcome Page</a>
+      </form>
+
+      <div class="options">
+        <label class="remember">
+          <input type="checkbox" id="remember" checked>
+          Remember Me
+        </label>
+
+        <a href="#" id="forgotPassword">Forgot Password?</a>
+      </div>
+
+      <div id="message" role="status"></div>
+
+      <div class="or">or</div>
+
+      <button type="button" class="google-button" id="googleLogin">
+        <span class="google-icon">G</span>
+        Continue with Google
+      </button>
+
+      <p class="create-account">
+        New User?
+        <a href="register.html">Create an Account</a>
+      </p>
+
     </div>
 
   </section>
-
-  <div class="footer">
-    © 2026 Jafri Online Service Centre
-    <br>Your Local Digital Help Desk
-  </div>
 
 </div>
 
@@ -338,61 +460,87 @@ button {
 import {
   auth,
   signInWithEmailAndPassword,
-  sendPasswordResetEmail
+  sendPasswordResetEmail,
+  googleProvider,
+  signInWithPopup,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence
 } from "./firebase.js";
 
-import {
-  GoogleAuthProvider,
-  signInWithPopup
-} from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
-
+const form = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
 const message = document.getElementById("message");
 
-document.getElementById("emailLogin").addEventListener("click", async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+function showMessage(text, success = false) {
+  message.style.color = success ? "#16834a" : "#c62828";
+  message.textContent = text;
+}
 
-  if (!email || !password) {
-    message.textContent = "Please enter your email and password.";
-    return;
-  }
-
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-    message.textContent = "Login successful!";
-    window.location.href = "home.html";
-  } catch (error) {
-    message.textContent = "Login error: " + error.message;
-  }
+document.getElementById("togglePassword").addEventListener("click", () => {
+  const isPassword = passwordInput.type === "password";
+  passwordInput.type = isPassword ? "text" : "password";
+  document.getElementById("togglePassword").textContent =
+    isPassword ? "🙈" : "👁";
 });
 
-document.getElementById("googleLogin").addEventListener("click", async () => {
-  const provider = new GoogleAuthProvider();
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+  const remember = document.getElementById("remember").checked;
 
   try {
-    await signInWithPopup(auth, provider);
-    message.textContent = "Google login successful!";
+    showMessage("Logging in...");
+
+    await setPersistence(
+      auth,
+      remember ? browserLocalPersistence : browserSessionPersistence
+    );
+
+    await signInWithEmailAndPassword(auth, email, password);
+
+    showMessage("Login successful! Opening website...", true);
+
     window.location.href = "home.html";
+
   } catch (error) {
-    message.textContent = "Google login error: " + error.message;
+    showMessage(error.message);
   }
 });
 
 document.getElementById("forgotPassword").addEventListener("click", async (event) => {
   event.preventDefault();
 
-  const email = document.getElementById("email").value.trim();
+  const email = emailInput.value.trim();
 
   if (!email) {
-    message.textContent = "Pehle apna email enter karein.";
+    showMessage("Pehle apna email address enter karein.");
+    emailInput.focus();
     return;
   }
 
   try {
     await sendPasswordResetEmail(auth, email);
-    message.textContent = "Password reset link email par bhej diya gaya hai.";
+    showMessage("Password reset link aapke email par bhej diya gaya hai.", true);
   } catch (error) {
-    message.textContent = "Error: " + error.message;
+    showMessage(error.message);
+  }
+});
+
+document.getElementById("googleLogin").addEventListener("click", async () => {
+  try {
+    showMessage("Google login ho raha hai...");
+
+    await signInWithPopup(auth, googleProvider);
+
+    showMessage("Google login successful!", true);
+    window.location.href = "home.html";
+
+  } catch (error) {
+    showMessage(error.message);
   }
 });
 </script>
