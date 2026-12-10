@@ -4,546 +4,165 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Login - Jafri Online Service Centre</title>
-
+<title>JOSC - Login</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,sans-serif;background:#dff4ff;color:#102e59;min-height:100vh;padding:20px}
+.page{max-width:1500px;min-height:calc(100vh - 40px);margin:auto;display:grid;grid-template-columns:1.05fr .95fr;border-radius:25px;overflow:hidden;box-shadow:0 12px 40px #123b6330}
+.left{
+ min-height:750px;
+ background-image:url("josc-login-art.png");
+ background-size:200% 100%;
+ background-position:left center;
+ background-repeat:no-repeat;
 }
-
-body {
-  font-family: 'Poppins', sans-serif;
-  min-height: 100vh;
-  background: linear-gradient(135deg, #c8edff, #f4fbff, #d8f4e7);
-  color: #102a43;
-  padding: 25px;
+.right{display:flex;align-items:center;justify-content:center;padding:35px;background:linear-gradient(145deg,#eaf8ff,#fff)}
+.card{width:100%;max-width:540px;background:#fff;border-radius:28px;padding:35px 30px;box-shadow:0 10px 35px #123b6320;position:relative}
+.roses{text-align:center;font-size:55px;margin-top:-65px;margin-bottom:10px;text-shadow:0 4px 8px #999}
+h2{text-align:center;font-size:30px;color:#082e62;margin-bottom:8px}
+.subtitle{text-align:center;color:#60758b;margin-bottom:28px}
+.inputbox{position:relative;margin-bottom:18px}
+.inputbox input{width:100%;padding:19px 55px 19px 62px;border:1.5px solid #b9c8dc;border-radius:50px;font-size:16px;outline:none;font-family:inherit;background:#fbfdff}
+.inputbox input:focus{border-color:#087de0;box-shadow:0 0 0 3px #087de022}
+.input-icon{position:absolute;left:22px;top:50%;transform:translateY(-50%);font-size:23px}
+.eye{position:absolute;right:18px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:21px;cursor:pointer}
+.login{width:100%;padding:18px;border:0;border-radius:50px;background:linear-gradient(90deg,#078cf4,#0750a0);color:white;font-size:22px;font-weight:700;cursor:pointer;font-family:inherit;margin:5px 0 20px}
+.options{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.remember{display:flex;align-items:center;gap:8px}
+.remember input{width:18px;height:18px;accent-color:#087de0}
+a{color:#0869c5;text-decoration:none;font-weight:600}
+.or{display:flex;align-items:center;gap:15px;margin:23px 0;color:#52677c}
+.or:before,.or:after{content:"";height:1px;background:#aab8c7;flex:1}
+.google{width:100%;padding:15px;border:1.5px solid #183b61;border-radius:50px;background:white;color:#102a43;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit}
+.google:hover{background:#f0f7ff}
+.gicon{font-size:23px;font-weight:800;color:#4285f4;margin-right:10px}
+.create{text-align:center;margin-top:25px;font-size:15px}
+#message{text-align:center;margin:12px 0;color:#c62828;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:850px){
+ body{padding:10px}
+ .page{grid-template-columns:1fr}
+ .left{min-height:500px;background-size:auto 100%;background-position:left center}
+ .right{padding:35px 14px}
+ .card{padding:30px 20px}
+ h2{font-size:25px}
 }
-
-.page {
-  max-width: 1450px;
-  min-height: 90vh;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  overflow: hidden;
-  border-radius: 28px;
-  background: rgba(255,255,255,0.35);
-  box-shadow: 0 15px 45px rgba(16,42,67,0.15);
-}
-
-/* LEFT SIDE */
-
-.welcome-side {
-  padding: 55px 45px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background:
-    radial-gradient(circle at 10% 10%, #ffffff 0, transparent 25%),
-    linear-gradient(145deg, #8edaff, #e9faff 55%, #d6f4df);
-  position: relative;
-}
-
-.logo {
-  width: 170px;
-  height: 105px;
-  margin: 0 auto 25px;
-  border-radius: 25px;
-  background: #073b78;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 55px;
-  font-weight: 800;
-  font-style: italic;
-  letter-spacing: 3px;
-  box-shadow: 0 8px 18px #174b7b55;
-}
-
-.welcome-side h1 {
-  font-size: clamp(30px, 4vw, 48px);
-  line-height: 1.15;
-  color: #082e62;
-  margin-bottom: 15px;
-  font-weight: 800;
-}
-
-.tagline {
-  font-size: 19px;
-  font-weight: 600;
-  font-style: italic;
-  margin-bottom: 25px;
-}
-
-.welcome-title {
-  font-family: 'Dancing Script', cursive;
-  font-size: clamp(42px, 5vw, 65px);
-  color: #073b78;
-  margin-bottom: 15px;
-}
-
-.welcome-text {
-  font-size: 17px;
-  line-height: 1.7;
-  max-width: 550px;
-  margin: 0 auto 25px;
-}
-
-.service-list {
-  list-style: none;
-  text-align: left;
-  max-width: 430px;
-  margin: 0 auto 30px;
-}
-
-.service-list li {
-  font-size: 18px;
-  font-weight: 600;
-  margin: 12px 0;
-}
-
-.service-list li::before {
-  content: "✔";
-  color: #159b50;
-  font-size: 23px;
-  font-weight: bold;
-  margin-right: 15px;
-}
-
-.digital-banner {
-  display: inline-block;
-  background: #082e62;
-  color: white;
-  border-radius: 50px;
-  padding: 15px 25px;
-  font-family: 'Dancing Script', cursive;
-  font-size: 27px;
-}
-
-/* RIGHT SIDE */
-
-.login-side {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 45px;
-  background: linear-gradient(145deg, #ffffff, #f0f7ff);
-}
-
-.login-card {
-  width: 100%;
-  max-width: 540px;
-  padding: 35px;
-  border-radius: 25px;
-  background: rgba(255,255,255,0.93);
-  box-shadow: 0 12px 35px rgba(16,42,67,0.12);
-  border: 1px solid #e0eaf4;
-}
-
-.flower {
-  text-align: center;
-  font-size: 48px;
-  margin-bottom: 8px;
-}
-
-.login-card h2 {
-  text-align: center;
-  font-size: clamp(25px, 3vw, 34px);
-  color: #082e62;
-  margin-bottom: 8px;
-}
-
-.subtitle {
-  text-align: center;
-  color: #60758b;
-  margin-bottom: 28px;
-  font-size: 16px;
-}
-
-.input-box {
-  position: relative;
-  margin-bottom: 17px;
-}
-
-.input-box input {
-  width: 100%;
-  padding: 19px 55px 19px 62px;
-  border: 1.5px solid #c5cfdb;
-  border-radius: 50px;
-  font-size: 16px;
-  outline: none;
-  background: #fbfcff;
-  color: #102a43;
-  font-family: inherit;
-}
-
-.input-box input:focus {
-  border-color: #087de0;
-  box-shadow: 0 0 0 3px #087de022;
-}
-
-.input-icon {
-  position: absolute;
-  left: 23px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 23px;
-}
-
-.toggle-password {
-  position: absolute;
-  right: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  font-size: 21px;
-  cursor: pointer;
-}
-
-.login-button {
-  width: 100%;
-  padding: 18px;
-  border: none;
-  border-radius: 50px;
-  color: white;
-  background: linear-gradient(90deg, #078cf4, #0750a0);
-  font-size: 22px;
-  font-weight: 700;
-  cursor: pointer;
-  margin: 5px 0 20px;
-  font-family: inherit;
-  box-shadow: 0 7px 18px #087de044;
-}
-
-.login-button:hover {
-  opacity: 0.92;
-}
-
-.options {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 14px;
-  margin-bottom: 22px;
-}
-
-.remember {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.remember input {
-  width: 18px;
-  height: 18px;
-  accent-color: #087de0;
-}
-
-a {
-  color: #0869c5;
-  text-decoration: none;
-  font-weight: 600;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
-.or {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  color: #52677c;
-  margin: 20px 0;
-}
-
-.or::before,
-.or::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #aab8c7;
-}
-
-.google-button {
-  width: 100%;
-  padding: 15px;
-  border: 1.5px solid #183b61;
-  border-radius: 50px;
-  background: white;
-  color: #102a43;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: inherit;
-}
-
-.google-button:hover {
-  background: #f0f7ff;
-}
-
-.google-icon {
-  color: #4285f4;
-  font-size: 22px;
-  font-weight: 800;
-  margin-right: 10px;
-}
-
-.create-account {
-  text-align: center;
-  margin-top: 25px;
-  font-size: 15px;
-}
-
-#message {
-  text-align: center;
-  margin: 12px 0;
-  font-size: 14px;
-  color: #c62828;
-  overflow-wrap: anywhere;
-}
-
-/* MOBILE */
-
-@media (max-width: 850px) {
-  body {
-    padding: 12px;
-  }
-
-  .page {
-    grid-template-columns: 1fr;
-  }
-
-  .welcome-side {
-    padding: 40px 22px;
-  }
-
-  .login-side {
-    padding: 25px 15px;
-  }
-
-  .login-card {
-    padding: 25px 18px;
-  }
-
-  .welcome-side h1 {
-    font-size: 34px;
-  }
-
-  .welcome-text {
-    font-size: 15px;
-  }
-
-  .service-list li {
-    font-size: 16px;
-  }
+@media(max-width:420px){
+ .left{min-height:390px}
+ .card{padding:28px 16px}
+ .options{font-size:13px}
 }
 </style>
 </head>
 
 <body>
-
 <div class="page">
+ <section class="left" aria-label="JOSC garden and building welcome artwork"></section>
 
-  <section class="welcome-side">
+ <section class="right">
+  <div class="card">
+   <div class="roses">🌹🌸🌹</div>
+   <h2>Login to Your Account</h2>
+   <p class="subtitle">Access your services with ease</p>
 
-    <div class="logo">JOSC</div>
-
-    <h1>Jafri Online<br>Service Centre</h1>
-
-    <p class="tagline">Your Local Digital Help Desk</p>
-
-    <div class="welcome-title">Welcome to JOSC</div>
-
-    <p class="welcome-text">
-      We are here to help you with all kinds of online
-      services, government forms, and digital solutions —
-      quickly, easily and reliably.
-    </p>
-
-    <ul class="service-list">
-      <li>Government Services</li>
-      <li>Online Form Filling</li>
-      <li>Document Assistance</li>
-      <li>Digital Support &amp; More...</li>
-    </ul>
-
-    <div class="digital-banner">
-      Together for a Digital India 🇮🇳
+   <form id="loginForm">
+    <div class="inputbox">
+     <span class="input-icon">✉</span>
+     <input type="email" id="email" placeholder="Enter your email address" autocomplete="email" required>
     </div>
 
-  </section>
-
-  <section class="login-side">
-
-    <div class="login-card">
-
-      <div class="flower">🌸</div>
-
-      <h2>Login to Your Account</h2>
-
-      <p class="subtitle">Access your services with ease</p>
-
-      <form id="loginForm">
-
-        <div class="input-box">
-          <span class="input-icon">✉</span>
-          <input
-            type="email"
-            id="email"
-            placeholder="Enter your email address"
-            autocomplete="email"
-            required>
-        </div>
-
-        <div class="input-box">
-          <span class="input-icon">🔒</span>
-          <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            required>
-
-          <button
-            type="button"
-            class="toggle-password"
-            id="togglePassword"
-            aria-label="Show password">👁</button>
-        </div>
-
-        <button type="submit" class="login-button">
-          ➜ Login
-        </button>
-
-      </form>
-
-      <div class="options">
-        <label class="remember">
-          <input type="checkbox" id="remember" checked>
-          Remember Me
-        </label>
-
-        <a href="#" id="forgotPassword">Forgot Password?</a>
-      </div>
-
-      <div id="message" role="status"></div>
-
-      <div class="or">or</div>
-
-      <button type="button" class="google-button" id="googleLogin">
-        <span class="google-icon">G</span>
-        Continue with Google
-      </button>
-
-      <p class="create-account">
-        New User?
-        <a href="register.html">Create an Account</a>
-      </p>
-
+    <div class="inputbox">
+     <span class="input-icon">🔒</span>
+     <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required>
+     <button class="eye" type="button" id="eye">👁</button>
     </div>
 
-  </section>
+    <button class="login" type="submit">➜ Login</button>
+   </form>
 
+   <div class="options">
+    <label class="remember">
+     <input type="checkbox" id="remember" checked>
+     Remember Me
+    </label>
+    <a href="#" id="forgot">Forgot Password?</a>
+   </div>
+
+   <div id="message" role="status"></div>
+   <div class="or">or</div>
+
+   <button class="google" id="google" type="button">
+    <span class="gicon">G</span> Continue with Google
+   </button>
+
+   <p class="create">New User? <a href="register.html">Create an Account</a></p>
+  </div>
+ </section>
 </div>
 
 <script type="module">
 import {
-  auth,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-  googleProvider,
-  signInWithPopup,
-  setPersistence,
-  browserLocalPersistence,
-  browserSessionPersistence
+ auth,
+ signInWithEmailAndPassword,
+ sendPasswordResetEmail,
+ googleProvider,
+ signInWithPopup,
+ setPersistence,
+ browserLocalPersistence,
+ browserSessionPersistence
 } from "./firebase.js";
 
-const form = document.getElementById("loginForm");
-const emailInput = document.getElementById("email");
-const passwordInput = document.getElementById("password");
-const message = document.getElementById("message");
+const email=document.getElementById("email");
+const password=document.getElementById("password");
+const message=document.getElementById("message");
 
-function showMessage(text, success = false) {
-  message.style.color = success ? "#16834a" : "#c62828";
-  message.textContent = text;
+function showMessage(text,success=false){
+ message.style.color=success?"#16834a":"#c62828";
+ message.textContent=text;
 }
 
-document.getElementById("togglePassword").addEventListener("click", () => {
-  const isPassword = passwordInput.type === "password";
-  passwordInput.type = isPassword ? "text" : "password";
-  document.getElementById("togglePassword").textContent =
-    isPassword ? "🙈" : "👁";
+document.getElementById("eye").onclick=()=>{
+ password.type=password.type==="password"?"text":"password";
+};
+
+document.getElementById("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ try{
+  showMessage("Logging in...");
+  await setPersistence(auth,document.getElementById("remember").checked?browserLocalPersistence:browserSessionPersistence);
+  await signInWithEmailAndPassword(auth,email.value.trim(),password.value);
+  showMessage("Login successful!",true);
+  window.location.href="home.html";
+ }catch(error){
+  showMessage(error.message);
+ }
 });
 
-form.addEventListener("submit", async (event) => {
-  event.preventDefault();
+document.getElementById("forgot").onclick=async e=>{
+ e.preventDefault();
+ if(!email.value.trim()){
+  showMessage("Pehle apna email address enter karein.");
+  return;
+ }
+ try{
+  await sendPasswordResetEmail(auth,email.value.trim());
+  showMessage("Password reset link email par bhej diya gaya hai.",true);
+ }catch(error){
+  showMessage(error.message);
+ }
+};
 
-  const email = emailInput.value.trim();
-  const password = passwordInput.value;
-  const remember = document.getElementById("remember").checked;
-
-  try {
-    showMessage("Logging in...");
-
-    await setPersistence(
-      auth,
-      remember ? browserLocalPersistence : browserSessionPersistence
-    );
-
-    await signInWithEmailAndPassword(auth, email, password);
-
-    showMessage("Login successful! Opening website...", true);
-
-    window.location.href = "home.html";
-
-  } catch (error) {
-    showMessage(error.message);
-  }
-});
-
-document.getElementById("forgotPassword").addEventListener("click", async (event) => {
-  event.preventDefault();
-
-  const email = emailInput.value.trim();
-
-  if (!email) {
-    showMessage("Pehle apna email address enter karein.");
-    emailInput.focus();
-    return;
-  }
-
-  try {
-    await sendPasswordResetEmail(auth, email);
-    showMessage("Password reset link aapke email par bhej diya gaya hai.", true);
-  } catch (error) {
-    showMessage(error.message);
-  }
-});
-
-document.getElementById("googleLogin").addEventListener("click", async () => {
-  try {
-    showMessage("Google login ho raha hai...");
-
-    await signInWithPopup(auth, googleProvider);
-
-    showMessage("Google login successful!", true);
-    window.location.href = "home.html";
-
-  } catch (error) {
-    showMessage(error.message);
-  }
-});
+document.getElementById("google").onclick=async()=>{
+ try{
+  showMessage("Google login ho raha hai...");
+  await signInWithPopup(auth,googleProvider);
+  showMessage("Google login successful!",true);
+  window.location.href="home.html";
+ }catch(error){
+  showMessage(error.message);
+ }
+};
 </script>
-
 </body>
 </html>
