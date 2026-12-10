@@ -1,15 +1,14 @@
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
 
 import {
   getAuth,
-  createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut,
-  sendEmailVerification,
   sendPasswordResetEmail,
-  RecaptchaVerifier,
-  signInWithPhoneNumber
+  GoogleAuthProvider,
+  signInWithPopup,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -18,20 +17,22 @@ const firebaseConfig = {
   projectId: "jafri-online-service-centre",
   storageBucket: "jafri-online-service-centre.firebasestorage.app",
   messagingSenderId: "34665693727",
-  appId: "1:34665693727:web:aeecb6cf84a1f6a20b4b2a"
+  appId: "1:346656937:web:aeecb6cf84a1f6a20b4b2a",
+  measurementId: "G-1LQNST3JP7"
 };
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const googleProvider = new GoogleAuthProvider();
 
 export {
   app,
   auth,
-  createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
-  signOut,
-  sendEmailVerification,
   sendPasswordResetEmail,
-  RecaptchaVerifier,
-  signInWithPhoneNumber
+  googleProvider,
+  signInWithPopup,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence
 };
