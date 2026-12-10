@@ -13,342 +13,323 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #b8e8ff, #e9fff0);
+  padding: 18px;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #d9f3ff, #f4fff0);
   color: #102a43;
-  min-height: 100vh;
-  padding: 25px;
 }
 
 .page {
-  max-width: 1100px;
+  max-width: 650px;
   margin: auto;
-  background: rgba(255,255,255,.94);
-  border-radius: 28px;
+  background: white;
+  border-radius: 25px;
   overflow: hidden;
-  box-shadow: 0 12px 40px rgba(16,42,67,.18);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12);
 }
 
-/* Flower banner */
 .flowers {
-  margin: 22px;
-  min-height: 155px;
-  border-radius: 22px;
-  background:
-    linear-gradient(rgba(0,80,110,.15),rgba(0,80,110,.15)),
-    url("https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1200");
-  background-size: cover;
-  background-position: center;
-}
-
-/* Main layout */
-.content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  padding: 25px 35px 40px;
+  width: 90%;
+  height: 135px;
+  object-fit: cover;
+  display: block;
+  margin: 18px auto;
+  border-radius: 25px;
 }
 
 .intro {
   text-align: center;
-  padding: 15px;
+  padding: 15px 25px 30px;
+  background: linear-gradient(#e0f6ff, #f2fff1);
 }
 
 .profile {
-  width: 170px;
-  height: 170px;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
   object-fit: cover;
-  object-position: center;
-  border: 7px solid white;
-  box-shadow: 0 8px 25px #789bb5;
+  object-position: center top;
+  border: 9px solid white;
+  outline: 7px solid #1769aa;
+  box-shadow: 0 8px 20px #9bbbd0;
+  margin: 25px auto;
+  display: block;
 }
 
 .logo {
-  margin: 15px auto;
-  width: 170px;
-  padding: 13px;
+  display: inline-block;
   background: #102a43;
   color: white;
-  font-size: 30px;
+  font-size: 42px;
   font-weight: bold;
-  letter-spacing: 5px;
+  letter-spacing: 7px;
+  padding: 12px 35px;
   border-radius: 0 0 25px 25px;
 }
 
 .brand {
-  display: inline-block;
+  display: table;
+  margin: 10px auto 25px;
+  padding: 10px 25px;
   background: #1769aa;
   color: white;
-  padding: 10px 22px;
   border-radius: 30px;
+  font-size: 18px;
   font-weight: bold;
 }
 
 h1 {
-  font-size: 34px;
-  margin: 28px 0 10px;
+  font-size: 37px;
+  line-height: 1.2;
+  margin: 20px 0;
 }
 
 .tagline {
-  font-size: 21px;
+  font-size: 23px;
   font-weight: bold;
   font-style: italic;
 }
 
 .welcome {
-  font-size: 34px;
-  color: #1769aa;
+  font-size: 42px;
   font-style: italic;
-  margin-top: 28px;
+  color: #1769aa;
+  margin: 35px 0 15px;
 }
 
 .description {
-  font-size: 18px;
-  line-height: 1.7;
+  font-size: 21px;
+  line-height: 1.6;
+  color: #334e68;
 }
 
 .features {
   text-align: left;
-  display: inline-block;
-  font-size: 18px;
-  line-height: 2.4;
+  max-width: 470px;
+  margin: 30px auto;
+  font-size: 21px;
   font-weight: bold;
+  line-height: 2.4;
 }
 
-.garden {
+.features div::before {
+  content: "✔";
+  color: #20a45a;
+  margin-right: 18px;
+  font-size: 25px;
+}
+
+.building {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 20px;
   margin-top: 15px;
-  padding: 18px;
-  border-radius: 18px;
-  background: linear-gradient(#d9f5ff, #c6efca);
-  font-size: 30px;
 }
 
-/* Login form */
-.login-box {
-  background: #f4faff;
-  border: 1px solid #d6e9f7;
-  padding: 30px;
-  border-radius: 22px;
-  box-shadow: 0 8px 25px rgba(16,42,67,.09);
-  align-self: center;
+.digital {
+  margin-top: 25px;
+  padding: 22px 10px;
+  border-radius: 50px;
+  background: #102a43;
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+  font-style: italic;
 }
 
-.login-box h2 {
+.login-area {
+  padding: 35px 25px;
   text-align: center;
-  color: #102a43;
-  font-size: 30px;
-  margin-top: 5px;
+  background: linear-gradient(#ffffff, #effaff);
 }
 
-.login-box p {
-  text-align: center;
+.login-area h2 {
+  font-size: 32px;
+  margin: 10px 0 20px;
+}
+
+.subheading {
+  font-size: 21px;
   color: #627d98;
+  margin-bottom: 35px;
 }
 
 input {
   width: 100%;
-  padding: 15px;
-  margin: 10px 0;
-  border: 1px solid #c5d6e5;
-  border-radius: 10px;
-  font-size: 16px;
-  outline-color: #1769aa;
+  padding: 20px;
+  margin: 12px 0;
+  border: 2px solid #c5d2dc;
+  border-radius: 50px;
+  font-size: 18px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #1769aa;
 }
 
 button {
   width: 100%;
-  padding: 15px;
-  margin-top: 13px;
+  padding: 19px;
+  margin-top: 15px;
   border: none;
-  border-radius: 10px;
+  border-radius: 50px;
+  background: linear-gradient(100deg, #0789ee, #0750a5);
   color: white;
-  background: #1769aa;
-  font-size: 16px;
+  font-size: 23px;
   font-weight: bold;
   cursor: pointer;
-}
-
-button:hover {
-  opacity: .9;
+  box-shadow: 0 7px 15px #c5dff2;
 }
 
 .google {
   background: white;
   color: #333;
-  border: 1px solid #ccc;
+  border: 2px solid #d4dce4;
+  box-shadow: none;
 }
 
 .google span {
   color: #4285f4;
-  font-size: 20px;
-  margin-right: 8px;
+  font-size: 25px;
+  margin-right: 10px;
 }
 
-.green {
-  background: #25a65a;
+.forgot {
+  display: block;
+  margin: 22px 0;
+  color: #1769aa;
+  text-decoration: none;
+  font-size: 17px;
 }
 
 .links {
-  text-align: center;
-  margin-top: 20px;
+  margin-top: 25px;
+  line-height: 2.2;
 }
 
 .links a {
-  display: block;
   color: #1769aa;
   text-decoration: none;
-  margin: 12px;
   font-weight: bold;
 }
 
 #message {
   overflow-wrap: anywhere;
-  text-align: center;
-  font-size: 14px;
-  margin-top: 15px;
+  font-size: 16px;
+  margin-top: 18px;
+  color: #1769aa;
 }
 
 .footer {
+  background: #102a43;
+  color: white;
   text-align: center;
-  padding: 20px;
-  color: #627d98;
-  background: #eaf6ff;
+  padding: 22px;
+  font-size: 16px;
 }
 
-/* Mobile design */
-@media(max-width: 750px) {
-  body {
-    padding: 10px;
-  }
-
-  .content {
-    grid-template-columns: 1fr;
-    padding: 12px;
-    gap: 18px;
-  }
-
-  .flowers {
-    margin: 12px;
-    min-height: 120px;
-  }
-
-  h1 {
-    font-size: 28px;
-  }
-
-  .welcome {
-    font-size: 29px;
-  }
-
-  .login-box {
-    padding: 23px 18px;
-  }
-
-  .profile {
-    width: 145px;
-    height: 145px;
-  }
+@media(max-width: 480px) {
+  body { padding: 8px; }
+  h1 { font-size: 31px; }
+  .welcome { font-size: 35px; }
+  .profile { width: 190px; height: 190px; }
+  .login-area h2 { font-size: 28px; }
+  .description { font-size: 19px; }
 }
 </style>
 </head>
 
 <body>
+
 <div class="page">
 
-  <div class="flowers"></div>
+  <section class="intro">
 
-  <div class="content">
+    <img class="flowers"
+      src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1000"
+      alt="Beautiful flowers">
 
-    <section class="intro">
-
-      <img class="profile"
+    <img class="profile"
       src="jafri-profile.png"
       alt="JOSC Owner">
 
-      <div class="logo">JOSC</div>
+    <div class="logo">JOSC</div>
 
-      <div class="brand">
-        Jafri Online Service Centre
-      </div>
+    <div class="brand">Jafri Online Service Centre</div>
 
-      <h1>Jafri Online Service Centre</h1>
+    <h1>Jafri Online<br>Service Centre</h1>
 
-      <div class="tagline">
-        Your Local Digital Help Desk
-      </div>
+    <p class="tagline">Your Local Digital Help Desk</p>
 
-      <div class="welcome">Welcome to JOSC</div>
+    <div class="welcome">Welcome to JOSC</div>
 
-      <p class="description">
-        We are here to help you with all kinds of
-        online services, government forms and digital
-        solutions — quickly, easily and reliably.
-      </p>
+    <p class="description">
+      We are here to help you with all kinds of online
+      services, government forms and digital solutions
+      — quickly, easily and reliably.
+    </p>
 
-      <div class="features">
-        <div>✔ Government Services</div>
-        <div>✔ Online Form Filling</div>
-        <div>✔ Document Assistance</div>
-        <div>✔ Digital Solutions</div>
-      </div>
+    <div class="features">
+      <div>Government Services</div>
+      <div>Online Form Filling</div>
+      <div>Document Assistance</div>
+      <div>Digital Support & More...</div>
+    </div>
 
-      <div class="garden">
-        🌹 🌷 🌼 🌻 🌺
-        <br>
-        🏡 JOSC — Your Digital Help Desk
-        <br>
-        🌳 🌿 🌸 🌿 🌳
-      </div>
+    <img class="building"
+      src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1000"
+      alt="Modern buildings">
 
-    </section>
+    <div class="digital">
+      Together for a Digital India 🇮🇳
+    </div>
 
-    <section class="login-box">
+  </section>
 
-      <h2>Welcome Back!</h2>
-      <p>Login to your JOSC account</p>
+  <section class="login-area">
 
-      <h3>Email Login</h3>
+    <img class="flowers"
+      src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1000"
+      alt="Flowers">
 
-      <input
-        type="email"
-        id="email"
-        placeholder="Enter your email"
-        autocomplete="email">
+    <h2>Login to Your Account</h2>
 
-      <input
-        type="password"
-        id="password"
-        placeholder="Enter your password"
-        autocomplete="current-password">
+    <p class="subheading">
+      Access your services with ease
+    </p>
 
-      <button id="emailLogin">Login</button>
+    <input type="email" id="email"
+      placeholder="✉ Enter your email address">
 
-      <button id="forgotPassword" class="green">
-        Forgot Password?
-      </button>
+    <input type="password" id="password"
+      placeholder="🔒 Enter your password">
 
-      <p>──────── OR ────────</p>
+    <button id="emailLogin">➜ Login</button>
 
-      <button id="googleLogin" class="google">
-        <span>G</span> Continue with Google
-      </button>
+    <button class="google" id="googleLogin">
+      <span>G</span> Continue with Google
+    </button>
 
-      <p id="message"></p>
+    <a class="forgot" href="#" id="forgotPassword">
+      Forgot Password?
+    </a>
 
-      <div class="links">
-        <a href="register.html">Create New Account / Register</a>
-        <a href="index.html">Back to Welcome Page</a>
-      </div>
+    <p id="message"></p>
 
-    </section>
+    <div class="links">
+      Don't have an account?
+      <a href="register.html">Register Now</a>
+      <br>
+      <a href="index.html">Back to Welcome Page</a>
+    </div>
 
-  </div>
+  </section>
 
   <div class="footer">
     © 2026 Jafri Online Service Centre
-    <br>
-    Your Local Digital Help Desk
+    <br>Your Local Digital Help Desk
   </div>
 
 </div>
@@ -372,7 +353,7 @@ document.getElementById("emailLogin").addEventListener("click", async () => {
   const password = document.getElementById("password").value;
 
   if (!email || !password) {
-    message.textContent = "Please enter email and password.";
+    message.textContent = "Please enter your email and password.";
     return;
   }
 
@@ -385,35 +366,36 @@ document.getElementById("emailLogin").addEventListener("click", async () => {
   }
 });
 
-document.getElementById("forgotPassword").addEventListener("click", async () => {
+document.getElementById("googleLogin").addEventListener("click", async () => {
+  const provider = new GoogleAuthProvider();
+
+  try {
+    await signInWithPopup(auth, provider);
+    message.textContent = "Google login successful!";
+    window.location.href = "home.html";
+  } catch (error) {
+    message.textContent = "Google login error: " + error.message;
+  }
+});
+
+document.getElementById("forgotPassword").addEventListener("click", async (event) => {
+  event.preventDefault();
+
   const email = document.getElementById("email").value.trim();
 
   if (!email) {
-    message.textContent = "Please enter your email first.";
+    message.textContent = "Pehle apna email enter karein.";
     return;
   }
 
   try {
     await sendPasswordResetEmail(auth, email);
-    message.textContent = "Password reset link sent to your email.";
+    message.textContent = "Password reset link email par bhej diya gaya hai.";
   } catch (error) {
     message.textContent = "Error: " + error.message;
-  }
-});
-
-document.getElementById("googleLogin").addEventListener("click", async () => {
-  const provider = new GoogleAuthProvider();
-
-  try {
-    const result = await signInWithPopup(auth, provider);
-    message.textContent = "Google Login successful!";
-    window.location.href = "home.html";
-  } catch (error) {
-    message.textContent = "Google Login error: " + error.message;
   }
 });
 </script>
 
 </body>
-  </html>
-  
+</html>
