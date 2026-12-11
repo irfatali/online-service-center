@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43">
 <title>JOSC - Login</title>
 
 <style>
@@ -16,7 +17,7 @@
 
 body {
     min-height: 100vh;
-    background: #eef3f8;
+    background: linear-gradient(135deg, #102a43, #1769aa);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -26,41 +27,26 @@ body {
 .page {
     width: 100%;
     max-width: 1150px;
-    min-height: 680px;
+    min-height: 650px;
     display: grid;
     grid-template-columns: 1fr 430px;
     background: white;
     border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+    box-shadow: 0 12px 40px rgba(0,0,0,.18);
 }
 
 .left {
-    min-height: 680px;
-    background-image: url("file_0000000025d88211a710918c7b82174d.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    position: relative;
-}
-
-.left::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(10,30,50,0.05),
-        rgba(10,30,50,0.55)
-    );
+    min-height: 650px;
+    background:
+        linear-gradient(rgba(10,30,50,.15), rgba(10,30,50,.72)),
+        url("images/service-centre.png") center/cover no-repeat;
+    display: flex;
+    align-items: flex-end;
+    padding: 35px;
 }
 
 .welcome {
-    position: absolute;
-    z-index: 1;
-    bottom: 45px;
-    left: 35px;
-    right: 25px;
     color: white;
 }
 
@@ -71,11 +57,11 @@ body {
 
 .welcome p {
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .right {
-    padding: 45px 35px;
+    padding: 42px 32px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -86,13 +72,13 @@ body {
     margin-bottom: 28px;
 }
 
-.logo .flower {
+.flower {
     font-size: 42px;
 }
 
 .logo h2 {
     color: #102a43;
-    font-size: 25px;
+    font-size: 24px;
     margin-top: 8px;
 }
 
@@ -104,7 +90,7 @@ body {
 
 .heading {
     color: #102a43;
-    font-size: 27px;
+    font-size: 28px;
     margin-bottom: 8px;
 }
 
@@ -112,10 +98,11 @@ body {
     color: #777;
     font-size: 14px;
     margin-bottom: 25px;
+    line-height: 1.5;
 }
 
 .input-group {
-    margin-bottom: 17px;
+    margin-bottom: 18px;
 }
 
 .input-group label {
@@ -137,22 +124,23 @@ body {
 
 .input-group input:focus {
     border-color: #1769aa;
-    box-shadow: 0 0 0 2px rgba(23,105,170,0.12);
+    box-shadow: 0 0 0 2px rgba(23,105,170,.12);
 }
 
 .options {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
     font-size: 13px;
     margin: 5px 0 22px;
-    gap: 10px;
 }
 
 .remember {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     color: #555;
 }
 
@@ -168,8 +156,8 @@ a:hover {
 .login-btn,
 .google-btn {
     width: 100%;
+    min-height: 49px;
     padding: 14px;
-    border: none;
     border-radius: 9px;
     font-size: 16px;
     font-weight: bold;
@@ -179,6 +167,7 @@ a:hover {
 .login-btn {
     background: #1769aa;
     color: white;
+    border: none;
 }
 
 .login-btn:hover {
@@ -194,6 +183,11 @@ a:hover {
 
 .google-btn:hover {
     background: #f3f6f9;
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
 }
 
 .divider {
@@ -218,13 +212,15 @@ a:hover {
     font-size: 14px;
     color: #666;
     margin-top: 23px;
+    line-height: 1.8;
 }
 
 #message {
     font-size: 13px;
-    margin-top: 14px;
+    margin-top: 15px;
     text-align: center;
-    line-height: 1.5;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
 @media (max-width: 800px) {
@@ -238,14 +234,8 @@ a:hover {
     }
 
     .left {
-        min-height: 260px;
-        background-size: cover;
-        background-position: center;
-    }
-
-    .welcome {
-        bottom: 20px;
-        left: 20px;
+        min-height: 210px;
+        padding: 22px;
     }
 
     .welcome h1 {
@@ -264,19 +254,17 @@ a:hover {
 </head>
 
 <body>
-
 <div class="page">
 
-    <div class="left">
+    <section class="left">
         <div class="welcome">
             <h1>Welcome to JOSC</h1>
             <p>Your Local Digital Help Desk.<br>
             Simple, Fast and Reliable Online Services.</p>
         </div>
-    </div>
+    </section>
 
-    <div class="right">
-
+    <main class="right">
         <div class="logo">
             <div class="flower">🌸</div>
             <h2>Jafri Online Service Centre</h2>
@@ -287,17 +275,18 @@ a:hover {
         <p class="subheading">Login to access your account.</p>
 
         <form id="loginForm">
-
             <div class="input-group">
                 <label for="email">Email Address</label>
                 <input type="email" id="email"
-                placeholder="Enter your email" required>
+                    placeholder="Enter your email"
+                    autocomplete="email" required>
             </div>
 
             <div class="input-group">
                 <label for="password">Password</label>
                 <input type="password" id="password"
-                placeholder="Enter your password" required>
+                    placeholder="Enter your password"
+                    autocomplete="current-password" required>
             </div>
 
             <div class="options">
@@ -312,13 +301,12 @@ a:hover {
             <button type="submit" class="login-btn" id="loginButton">
                 Login
             </button>
-
         </form>
 
         <div class="divider">OR</div>
 
-        <button class="google-btn" id="googleButton">
-            G Continue with Google
+        <button type="button" class="google-btn" id="googleButton">
+            Continue with Google
         </button>
 
         <p class="signup">
@@ -326,9 +314,8 @@ a:hover {
             <a href="register.html">Create Account</a>
         </p>
 
-        <p id="message"></p>
-
-    </div>
+        <p id="message" role="status" aria-live="polite"></p>
+    </main>
 </div>
 
 <script type="module">
@@ -341,21 +328,59 @@ import {
     setPersistence,
     browserLocalPersistence,
     browserSessionPersistence
-} from "./firebase.js";
+} from "./firebase-auth.js";
 
 const form = document.getElementById("loginForm");
 const message = document.getElementById("message");
 const loginButton = document.getElementById("loginButton");
+const googleButton = document.getElementById("googleButton");
+const forgot = document.getElementById("forgot");
 
-form.addEventListener("submit", async function(e) {
-    e.preventDefault();
+function showMessage(text, success = false) {
+    message.style.color = success ? "green" : "#c62828";
+    message.textContent = text;
+}
+
+function explainError(error) {
+    const messages = {
+        "auth/invalid-credential":
+            "Email ya password galat hai, ya account maujood nahi hai.",
+        "auth/user-not-found":
+            "Is email ka account nahi mila. Pehle account register karein.",
+        "auth/wrong-password":
+            "Password galat hai. Dobara check karein.",
+        "auth/invalid-email":
+            "Email address sahi format mein likhein.",
+        "auth/too-many-requests":
+            "Bahut zyada attempts hue hain. Thodi der baad dobara try karein.",
+        "auth/network-request-failed":
+            "Internet connection check karein.",
+        "auth/popup-closed-by-user":
+            "Google login window band ho gayi. Dobara try karein.",
+        "auth/unauthorized-domain":
+            "Website ka domain Firebase Console mein authorize karna hoga.",
+        "auth/operation-not-allowed":
+            "Firebase Console mein ye sign-in method enable karein.",
+        "auth/invalid-api-key":
+            "Firebase configuration ki API key check karein."
+    };
+
+    return messages[error.code] ||
+        "Login nahi hua. Error code: " +
+        (error.code || "unknown") +
+        ". Firebase configuration aur settings check karein.";
+}
+
+form.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
     const remember = document.getElementById("remember").checked;
 
-    message.style.color = "#1769aa";
-    message.textContent = "Please wait...";
+    loginButton.disabled = true;
+    googleButton.disabled = true;
+    showMessage("Login ho raha hai...", true);
 
     try {
         await setPersistence(
@@ -365,48 +390,66 @@ form.addEventListener("submit", async function(e) {
 
         await signInWithEmailAndPassword(auth, email, password);
 
-        message.style.color = "green";
-        message.textContent = "Login successful!";
+        showMessage("Login successful! Website khul rahi hai.", true);
 
-        window.location.href = "home.html";
+        // Agar aapki main homepage index.html hai,
+        // to neeche home.html ki jagah index.html likhein.
+        window.location.assign("home.html");
 
-    } catch(error) {
-        message.style.color = "red";
-        message.textContent = error.message;
+    } catch (error) {
+        console.error("Login error:", error);
+        showMessage(explainError(error));
+        loginButton.disabled = false;
+        googleButton.disabled = false;
     }
 });
 
-document.getElementById("forgot").addEventListener("click", async function(e) {
-    e.preventDefault();
+forgot.addEventListener("click", async (event) => {
+    event.preventDefault();
 
     const email = document.getElementById("email").value.trim();
 
     if (!email) {
-        message.style.color = "red";
-        message.textContent = "Please enter your email address first.";
+        showMessage("Pehle Email Address wale box mein apna email likhein.");
+        document.getElementById("email").focus();
         return;
     }
 
+    forgot.style.pointerEvents = "none";
+    showMessage("Password reset email bheji ja rahi hai...", true);
+
     try {
         await sendPasswordResetEmail(auth, email);
-        message.style.color = "green";
-        message.textContent = "Password reset link sent to your email.";
-    } catch(error) {
-        message.style.color = "red";
-        message.textContent = error.message;
+        showMessage(
+            "Agar account maujood hai, password reset email bhej di gayi hai. Inbox aur Spam folder check karein.",
+            true
+        );
+    } catch (error) {
+        console.error("Password reset error:", error);
+        showMessage(explainError(error));
+    } finally {
+        forgot.style.pointerEvents = "auto";
     }
 });
 
-document.getElementById("googleButton").addEventListener("click", async function() {
+googleButton.addEventListener("click", async () => {
+    googleButton.disabled = true;
+    loginButton.disabled = true;
+    showMessage("Google login khul raha hai...", true);
+
     try {
-        await signInWithPopup(auth, googleProvider);
-        window.location.href = "home.html";
-    } catch(error) {
-        message.style.color = "red";
-        message.textContent = error.message;
+        const result = await signInWithPopup(auth, googleProvider);
+
+        if (result.user) {
+            window.location.assign("home.html");
+        }
+    } catch (error) {
+        console.error("Google login error:", error);
+        showMessage(explainError(error));
+        googleButton.disabled = false;
+        loginButton.disabled = false;
     }
 });
 </script>
-
 </body>
 </html>
