@@ -1,7 +1,9 @@
 
- // Firebase setup
+ // 
+  // Firebase App
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
 
+// Firebase Authentication
 import {
   getAuth,
   createUserWithEmailAndPassword,
@@ -16,8 +18,9 @@ import {
   browserLocalPersistence,
   browserSessionPersistence,
   updateProfile
-} from "https://www.gstatic.com/firebasejs/13.3.0/firebase.js";
+} from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
 
+// Cloud Firestore Database
 import {
   getFirestore,
   doc,
@@ -25,7 +28,7 @@ import {
   getDoc
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore.js";
 
-// Firebase configuration
+// Firebase Configuration
 const firebaseConfig = {
   apiKey: "AIzaSyDXkSs8N4JH3kN8duPCPs3d8JCvKUeR6aQ",
   authDomain: "jafri-online-service-centre.firebaseapp.com",
@@ -41,14 +44,14 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-// Google login provider
+// Google Login Provider
 const googleProvider = new GoogleAuthProvider();
 
 googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
-// Export Firebase services and functions
+// Export Firebase Functions
 export {
   app,
   auth,
@@ -70,4 +73,3 @@ export {
   setDoc,
   getDoc
 };
-    
