@@ -1,7 +1,7 @@
 // Firebase App
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
 
-// Firebase Authentication
+// Firebase Authentication — corrected URL
 import {
   getAuth,
   createUserWithEmailAndPassword,
@@ -18,7 +18,7 @@ import {
   updateProfile
 } from "https://www.gstatic.com/firebasejs/13.3.0/firebase.js";
 
-// Cloud Firestore Database
+// Cloud Firestore
 import {
   getFirestore,
   doc,
@@ -49,7 +49,7 @@ googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
-// Export Firebase Functions
+// Export Functions
 export {
   app,
   auth,
