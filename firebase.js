@@ -1,6 +1,4 @@
-
- // 
-  // Firebase App
+// Firebase App
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.3.0/firebase-app.js";
 
 // Firebase Authentication
@@ -18,7 +16,7 @@ import {
   browserLocalPersistence,
   browserSessionPersistence,
   updateProfile
-} from "https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/13.3.0/firebase.js";
 
 // Cloud Firestore Database
 import {
