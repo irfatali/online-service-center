@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Register - Jafri Online Service Centre</title>
+
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       margin: 0;
       padding: 20px;
@@ -16,14 +21,22 @@
       font-family: Arial, sans-serif;
       background: linear-gradient(135deg, #102a43, #1769aa);
     }
+
     .container {
       background: white;
       width: 100%;
       max-width: 420px;
       padding: 30px;
       border-radius: 14px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
     }
-    h2 { text-align: center; color: #102a43; }
+
+    h2 {
+      text-align: center;
+      color: #102a43;
+      margin-bottom: 20px;
+    }
+
     input {
       width: 100%;
       padding: 14px;
@@ -32,6 +45,7 @@
       border-radius: 8px;
       font-size: 16px;
     }
+
     button {
       width: 100%;
       padding: 14px;
@@ -42,64 +56,152 @@
       color: white;
       font-size: 16px;
       font-weight: bold;
+      cursor: pointer;
     }
-    p { text-align: center; }
-    a { color: #1769aa; }
-    #message { color: #1769aa; }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    p {
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: #1769aa;
+    }
+
+    #message {
+      color: #1769aa;
+      font-size: 14px;
+      line-height: 1.5;
+    }
   </style>
 </head>
-<body>
 
+<body>
   <div class="container">
     <h2>Create Account</h2>
 
     <form id="registerForm">
-      <input type="email" id="email" placeholder="Enter Email Address" required>
-      <input type="password" id="password" placeholder="Create Password (minimum 6 characters)" required minlength="6">
-      <button type="submit">Register</button>
+      <input
+        type="email"
+        id="email"
+        placeholder="Enter Email Address"
+        autocomplete="email"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Create Password (minimum 6 characters)"
+        autocomplete="new-password"
+        minlength="6"
+        required
+      >
+
+      <button type="submit" id="registerButton">
+        Register
+      </button>
     </form>
 
-    <p id="message"></p>
-    <p>Already have an account? <a href="login.html">Login</a></p>
-    <p><a href="index.html">Back</a></p>
+    <p id="message" role="status" aria-live="polite"></p>
+
+    <p>
+      Already have an account?
+      <a href="login.html">Login</a>
+    </p>
+
+    <p><a href="index.html">Back to Home</a></p>
   </div>
 
   <script type="module">
     import {
       auth,
+      db,
       createUserWithEmailAndPassword,
-      sendEmailVerification
+      sendEmailVerification,
+      signOut,
+      doc,
+      setDoc
     } from "./firebase.js";
 
     const form = document.getElementById("registerForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const registerButton = document.getElementById("registerButton");
     const message = document.getElementById("message");
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
 
-      message.textContent = "Please wait...";
+      registerButton.disabled = true;
+      message.textContent = "Creating account...";
+
+      let user = null;
 
       try {
-        const userCredential =
-          await createUserWithEmailAndPassword(auth, email, password);
+        // Step 1: Firebase Authentication mein account banayein
+        const credential = await createUserWithEmailAndPassword(
+          auth,
+          email,
+          password
+        );
 
-        await sendEmailVerification(userCredential.user);
+        user = credential.user;
+
+        // Step 2: User ki details Firestore Database mein save karein
+        await setDoc(doc(db, "users", user.uid), {
+          uid: user.uid,
+          email: user.email,
+          createdAt: new Date().toISOString(),
+          emailVerified: false
+        });
+
+        // Step 3: Verification email bhejein
+        await sendEmailVerification(user);
+
+        // Step 4: Registration ke baad automatic login band karein
+        await signOut(auth);
 
         message.textContent =
-          "Account created! Verification email sent. Please check your email.";
+          "Registration successful! Check your email for verification. Redirecting to Login...";
+
+        form.reset();
 
         setTimeout(() => {
-          window.location.href = "home.html";
+          window.location.href = "login.html";
         }, 3000);
 
       } catch (error) {
-        message.textContent = error.message;
+        console.error("Registration error:", error);
+
+        if (user) {
+          message.textContent =
+            "Account created, but saving data or email verification failed. Please contact support before trying again.";
+        } else if (error.code === "auth/email-already-in-use") {
+          message.textContent =
+            "This email is already registered. Please Login.";
+        } else if (error.code === "auth/invalid-email") {
+          message.textContent =
+            "Please enter a valid email address.";
+        } else if (error.code === "auth/weak-password") {
+          message.textContent =
+            "Please choose a stronger password.";
+        } else {
+          message.textContent =
+            "Registration failed. Please try again. Error: " + error.message;
+        }
+
+        registerButton.disabled = false;
       }
     });
   </script>
-
 </body>
 </html>
